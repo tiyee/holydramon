@@ -1,16 +1,17 @@
 package router
 
 import (
-	"github.com/tiyee/holydramon/engine"
-	"github.com/tiyee/holydramon/handles"
-	"github.com/tiyee/holydramon/hooks"
+	"github.com/tiyee/holy/engine"
+	"github.com/tiyee/holy/handles"
 )
 
-func LoadRouter(r engine.IRouter) {
-
-	r.GET("/test", handles.Test)
-	r.Rest("/user", handles.User{})
-	r.Use(engine.PosAhead, engine.Prefix("/wx", []string{}), hooks.Authorize)
-	r.SetGuard(engine.Cors(hooks.Authorize))
-
+func LoadRouter(r *engine.Engine) {
+	r.GET("/health", func(c *engine.Context) { c.JSON(200, map[string]string{"status": "ok"}) })
+	api := r.Group("/api/v1")
+	api.Rest("/users/:id", handles.User{})
+	api.OPTIONS("/users/:id", func(c *engine.Context) {
+		c.Response().Header().Set("Allow", "GET, POST, OPTIONS")
+		c.AbortWithStatus(204)
+	})
+	r.GET("/files/*path", func(c *engine.Context) { c.JSON(200, map[string]string{"path": c.Param("path")}) })
 }

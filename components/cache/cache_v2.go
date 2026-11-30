@@ -4,26 +4,48 @@ import "time"
 
 type ICacheM interface {
 	ICacheE
-  MSet(values map[string][]byte)error
-  MSetE(values map[string][]byte, exp time.Duration) error
-  MGet(keys ...string)([][]byte,error)
-  MDelete(keys ...string) error
+	MSet(map[string][]byte) error
+	MSetE(map[string][]byte, time.Duration) error
+	MGet(...string) ([][]byte, error)
+	MDelete(...string) error
 }
 
-var _cacheM ICacheM
-
-func InitCacheM(c ICacheM) {
-	_cacheM = c
+func multi() (ICacheM, error) {
+	c, err := current()
+	if err != nil {
+		return nil, err
+	}
+	m, ok := c.(ICacheM)
+	if !ok {
+		return nil, ErrUnsupported
+	}
+	return m, nil
 }
 func MSet(values map[string][]byte) error {
-  return _cacheM.MSet(values)
+	c, err := multi()
+	if err != nil {
+		return err
+	}
+	return c.MSet(values)
 }
 func MSetE(values map[string][]byte, exp time.Duration) error {
-  return _cacheM.MSetE(values, exp)
+	c, err := multi()
+	if err != nil {
+		return err
+	}
+	return c.MSetE(values, exp)
 }
-func MGet(keys ...string)([][]byte, error) {
-  return _cacheM.MGet(keys...)
+func MGet(keys ...string) ([][]byte, error) {
+	c, err := multi()
+	if err != nil {
+		return nil, err
+	}
+	return c.MGet(keys...)
 }
 func MDelete(keys ...string) error {
-  return _cacheM.MDelete(keys...)
+	c, err := multi()
+	if err != nil {
+		return err
+	}
+	return c.MDelete(keys...)
 }
