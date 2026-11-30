@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tiyee/holy/components/crypto/base64"
-	"github.com/tiyee/holy/components/crypto/hmac"
+	"github.com/tiyee/holydramon/components/crypto/base64"
+	"github.com/tiyee/holydramon/components/crypto/hmac"
 )
 
 type IPayload interface {

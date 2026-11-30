@@ -9,18 +9,18 @@ import (
 	"time"
 
 	driver "github.com/redis/go-redis/v9"
-	cacheapi "github.com/tiyee/holy/components/cache"
-	rediscache "github.com/tiyee/holy/components/redis"
-	redisstore "github.com/tiyee/holy/stores/redis"
+	cacheapi "github.com/tiyee/holydramon/components/cache"
+	rediscache "github.com/tiyee/holydramon/components/redis"
+	redisstore "github.com/tiyee/holydramon/stores/redis"
 )
 
 func TestRedisIntegration(t *testing.T) {
-	addr := os.Getenv("HOLY_REDIS_ADDR")
+	addr := os.Getenv("HOLYDRAMON_REDIS_ADDR")
 	if addr == "" {
-		if os.Getenv("HOLY_REQUIRE_REDIS") == "1" {
-			t.Fatal("HOLY_REDIS_ADDR is required")
+		if os.Getenv("HOLYDRAMON_REQUIRE_REDIS") == "1" {
+			t.Fatal("HOLYDRAMON_REDIS_ADDR is required")
 		}
-		t.Skip("HOLY_REDIS_ADDR is not configured")
+		t.Skip("HOLYDRAMON_REDIS_ADDR is not configured")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
@@ -30,7 +30,7 @@ func TestRedisIntegration(t *testing.T) {
 	}
 	defer client.Close()
 	cache := rediscache.NewCache(client)
-	key := fmt.Sprintf("holy:test:%d", time.Now().UnixNano())
+	key := fmt.Sprintf("holydramon:test:%d", time.Now().UnixNano())
 	defer client.Del(context.Background(), key)
 	if err := cache.SetEContext(ctx, key, []byte("value"), time.Minute); err != nil {
 		t.Fatal(err)

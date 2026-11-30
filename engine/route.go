@@ -96,10 +96,10 @@ func collapseSlashes(path string) string {
 
 func validatePath(path string) {
 	if path == "" || path[0] != '/' {
-		panic("holy: route path must start with /: " + path)
+		panic("holydramon: route path must start with /: " + path)
 	}
 	if strings.ContainsAny(path, "?#\\\r\n\x00") {
-		panic("holy: invalid route path: " + path)
+		panic("holydramon: invalid route path: " + path)
 	}
 	names := make(map[string]bool)
 	for offset := 0; offset < len(path); {
@@ -116,11 +116,11 @@ func validatePath(path string) {
 		}
 		name := path[i+1 : end]
 		if name == "" || strings.ContainsAny(name, ":*") || names[name] {
-			panic("holy: invalid or repeated parameter in " + path)
+			panic("holydramon: invalid or repeated parameter in " + path)
 		}
 		names[name] = true
 		if path[i] == '*' && (i == 0 || path[i-1] != '/' || end != len(path)) {
-			panic("holy: catch-all must follow / and end the path: " + path)
+			panic("holydramon: catch-all must follow / and end the path: " + path)
 		}
 		offset = end
 	}
@@ -165,6 +165,6 @@ func registerRest(r IRoutes, path string, rest any) {
 		count++
 	}
 	if count == 0 {
-		panic("holy: empty REST handler for " + path)
+		panic("holydramon: empty REST handler for " + path)
 	}
 }

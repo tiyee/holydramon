@@ -27,16 +27,16 @@ func NewSimpleRouter() *SimpleRouter { return &SimpleRouter{} }
 func (r *SimpleRouter) Insert(method, path string, route *Route) {
 	r.checkMutable()
 	if !validMethod(method) {
-		panic("holy: invalid HTTP method " + method)
+		panic("holydramon: invalid HTTP method " + method)
 	}
 	validatePath(path)
 	if route == nil {
-		panic("holy: nil route")
+		panic("holydramon: nil route")
 	}
 	entry := simpleRoute{method: method, path: path, route: route}
 	i, found := slices.BinarySearchFunc(r.routes, entry, compareSimpleRoute)
 	if found {
-		panic("holy: duplicate route " + method + " " + path)
+		panic("holydramon: duplicate route " + method + " " + path)
 	}
 	r.routes = slices.Insert(r.routes, i, entry)
 }
@@ -58,7 +58,7 @@ func (r *SimpleRouter) freeze() {
 
 func (r *SimpleRouter) checkMutable() {
 	if r.frozen {
-		panic("holy: router is frozen at startup")
+		panic("holydramon: router is frozen at startup")
 	}
 }
 

@@ -9,12 +9,12 @@ import (
 )
 
 func TestMySQLIntegrationLifecycle(t *testing.T) {
-	dsn := os.Getenv("HOLY_MYSQL_DSN")
+	dsn := os.Getenv("HOLYDRAMON_MYSQL_DSN")
 	if dsn == "" {
-		if os.Getenv("HOLY_REQUIRE_MYSQL") == "1" {
-			t.Fatal("HOLY_MYSQL_DSN is required")
+		if os.Getenv("HOLYDRAMON_REQUIRE_MYSQL") == "1" {
+			t.Fatal("HOLYDRAMON_MYSQL_DSN is required")
 		}
-		t.Skip("HOLY_MYSQL_DSN is not configured")
+		t.Skip("HOLYDRAMON_MYSQL_DSN is not configured")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()

@@ -1,4 +1,4 @@
-module github.com/tiyee/holy
+module github.com/tiyee/holydramon
 
 go 1.26.0
 

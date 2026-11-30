@@ -9,7 +9,7 @@ import (
 	"time"
 
 	driver "github.com/redis/go-redis/v9"
-	"github.com/tiyee/holy/components/cache"
+	"github.com/tiyee/holydramon/components/cache"
 )
 
 type commandHook struct {

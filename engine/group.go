@@ -57,7 +57,7 @@ func joinPaths(prefix, path string) string {
 		return prefix
 	}
 	if path[0] != '/' {
-		panic("holy: group path must start with /: " + path)
+		panic("holydramon: group path must start with /: " + path)
 	}
 	if prefix == "/" {
 		prefix = ""

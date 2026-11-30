@@ -101,17 +101,17 @@ func (n *node) insert(path string, route *Route) {
 			child = &n.catchAll
 		}
 		if n.param != nil && path[0] == '*' || n.catchAll != nil && path[0] == ':' {
-			panic("holy: conflicting wildcard in " + route.Path)
+			panic("holydramon: conflicting wildcard in " + route.Path)
 		}
 		if *child == nil {
 			*child = &node{name: name}
 		} else if (*child).name != name {
-			panic("holy: conflicting parameter names in " + route.Path)
+			panic("holydramon: conflicting parameter names in " + route.Path)
 		}
 		n, path = *child, path[end:]
 	}
 	if n.route != nil {
-		panic("holy: duplicate route " + route.Method + " " + route.Path)
+		panic("holydramon: duplicate route " + route.Method + " " + route.Path)
 	}
 	n.route = route
 }

@@ -3,8 +3,8 @@ package hooks
 import (
 	"time"
 
-	"github.com/tiyee/holy/components/log"
-	"github.com/tiyee/holy/engine"
+	"github.com/tiyee/holydramon/components/log"
+	"github.com/tiyee/holydramon/engine"
 )
 
 // Logger 创建记录请求日志的应用守卫。

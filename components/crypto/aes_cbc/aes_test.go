@@ -44,6 +44,28 @@ func TestGCMRoundTripAndTampering(t *testing.T) {
 	}
 }
 
+func TestGCMFormatRename(t *testing.T) {
+	c, err := NewWithKey([]byte("0123456789abcdef"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain := []byte("saved before rename")
+	oldHeader := []byte("holy:gcm:1:")
+	nonce := make([]byte, c.aead.NonceSize())
+	old := c.aead.Seal(append(bytes.Clone(oldHeader), nonce...), nonce, plain, oldHeader)
+	if got, err := c.Decrypt(old); err != nil || !bytes.Equal(got, plain) {
+		t.Fatalf("reading old ciphertext: %q, %v", got, err)
+	}
+	current, err := c.Encrypt(plain)
+	if err != nil || !bytes.HasPrefix(current, []byte("holydramon:gcm:1:")) {
+		t.Fatalf("writing new ciphertext: %x, %v", current, err)
+	}
+	relabeled := append([]byte(formatVersion), old[len(oldHeader):]...)
+	if _, err := c.Decrypt(relabeled); !errors.Is(err, ErrInvalidCiphertext) {
+		t.Fatal("relabeled ciphertext passed authentication")
+	}
+}
+
 func TestInvalidKeyAndUninitialized(t *testing.T) {
 	cryptor.Store(nil)
 	t.Cleanup(func() { cryptor.Store(nil) })
@@ -136,7 +158,7 @@ func TestLegacyMigrationAndPadding(t *testing.T) {
 
 func FuzzDecryptNeverPanics(f *testing.F) {
 	f.Add([]byte{})
-	f.Add([]byte("holy:gcm:1:invalid"))
+	f.Add([]byte("holydramon:gcm:1:invalid"))
 	f.Add(make([]byte, 8))
 	c, _ := NewWithKey([]byte("0123456789abcdef"))
 	f.Fuzz(func(t *testing.T, data []byte) {

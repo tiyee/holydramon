@@ -3,7 +3,7 @@ package hmac
 import (
 	"crypto/hmac"
 	"crypto/sha256"
-	"github.com/tiyee/holy/components/crypto/base64"
+	"github.com/tiyee/holydramon/components/crypto/base64"
 )
 
 func Sha256Encrypt(textBytes []byte, secret []byte) []byte {

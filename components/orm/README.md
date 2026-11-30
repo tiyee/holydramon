@@ -5,7 +5,7 @@ ORM 提供单表读写，按模型类型和标签模式缓存字段映射。应�
 ## 使用
 
 ```go
-import orm "github.com/tiyee/holy/components/orm"
+import orm "github.com/tiyee/holydramon/components/orm"
 
 type User struct {
     ID int64 `json:"id"`
@@ -151,7 +151,7 @@ go vet ./...
 go test ./components/orm -run '^$' -bench . -benchmem
 ```
 
-真实 MySQL 集成测试默认跳过。配置专用测试 schema 的 `HOLY_MYSQL_DSN` 后运行：
+真实 MySQL 集成测试默认跳过。配置专用测试 schema 的 `HOLYDRAMON_MYSQL_DSN` 后运行：
 
 ```sh
 go test -race ./components/orm -run '^TestMySQLIntegration' -count=1 -v
@@ -159,4 +159,4 @@ go test -race ./components/orm -run '^TestMySQLIntegration' -count=1 -v
 
 测试创建唯一命名的 InnoDB 表并清理，需要 CREATE/DROP TABLE 权限。
 覆盖单表读写、NULL/DECIMAL、分页、模板浅复制、事务读写、单条批量失败回滚及跨批次事务回滚。
-需要强制执行集成测试时设置 `HOLY_REQUIRE_MYSQL=1`，缺少 DSN 时失败。
+需要强制执行集成测试时设置 `HOLYDRAMON_REQUIRE_MYSQL=1`，缺少 DSN 时失败。

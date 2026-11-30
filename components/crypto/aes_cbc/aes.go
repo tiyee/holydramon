@@ -16,7 +16,8 @@ var (
 	ErrInvalidPadding    = errors.New("crypto: invalid padding")
 )
 
-const formatVersion = "holy:gcm:1:"
+const formatVersion = "holydramon:gcm:1:"
+const legacyFormatVersion = "holy:gcm:1:"
 
 // AesCbc 为兼容旧名称保留；实例不可变，可并发使用。
 type AesCbc struct {
@@ -78,12 +79,16 @@ func (ac *AesCbc) Decrypt(data []byte) ([]byte, error) {
 	if err := ac.ready(); err != nil {
 		return nil, err
 	}
-	header := len(formatVersion)
-	if len(data) < header+ac.aead.NonceSize()+ac.aead.Overhead() || !bytes.HasPrefix(data, []byte(formatVersion)) {
+	version := formatVersion
+	if bytes.HasPrefix(data, []byte(legacyFormatVersion)) {
+		version = legacyFormatVersion
+	}
+	header := len(version)
+	if len(data) < header+ac.aead.NonceSize()+ac.aead.Overhead() || !bytes.HasPrefix(data, []byte(version)) {
 		return nil, ErrInvalidCiphertext
 	}
 	nonce := data[header : header+ac.aead.NonceSize()]
-	plaintext, err := ac.aead.Open(nil, nonce, data[header+len(nonce):], []byte(formatVersion))
+	plaintext, err := ac.aead.Open(nil, nonce, data[header+len(nonce):], data[:header])
 	if err != nil {
 		return nil, ErrInvalidCiphertext
 	}

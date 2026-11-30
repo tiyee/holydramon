@@ -67,7 +67,7 @@ go test -run '^$' -bench 'Benchmark(RotateTimeCheck|AsyncEnqueueBatch)$' -benchm
 ```go
 package main
 
-import "github.com/tiyee/holy/components/log"
+import "github.com/tiyee/holydramon/components/log"
 
 func main() {
 	logger, err := log.New(log.Config{

@@ -18,7 +18,7 @@ func TestServeHTTPRequiresPrepare(t *testing.T) {
 
 	func() {
 		defer func() {
-			if p := recover(); p != "holy: call Prepare before ServeHTTP" {
+			if p := recover(); p != "holydramon: call Prepare before ServeHTTP" {
 				t.Errorf("unprepared request panic = %v; want Prepare instruction", p)
 			}
 		}()

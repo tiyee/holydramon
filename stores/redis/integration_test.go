@@ -11,12 +11,12 @@ import (
 )
 
 func TestRedisIntegrationDefaultClient(t *testing.T) {
-	addr := os.Getenv("HOLY_REDIS_ADDR")
+	addr := os.Getenv("HOLYDRAMON_REDIS_ADDR")
 	if addr == "" {
-		if os.Getenv("HOLY_REQUIRE_REDIS") == "1" {
-			t.Fatal("HOLY_REDIS_ADDR is required")
+		if os.Getenv("HOLYDRAMON_REQUIRE_REDIS") == "1" {
+			t.Fatal("HOLYDRAMON_REDIS_ADDR is required")
 		}
-		t.Skip("HOLY_REDIS_ADDR is not configured")
+		t.Skip("HOLYDRAMON_REDIS_ADDR is not configured")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

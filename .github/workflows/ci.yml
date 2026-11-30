@@ -26,14 +26,14 @@ jobs:
       mysql:
         image: mysql:8.4
         env:
-          MYSQL_ROOT_PASSWORD: holy_test_password
-          MYSQL_DATABASE: holy_test
-          MYSQL_USER: holy
-          MYSQL_PASSWORD: holy_test_password
+          MYSQL_ROOT_PASSWORD: holydramon_test_password
+          MYSQL_DATABASE: holydramon_test
+          MYSQL_USER: holydramon
+          MYSQL_PASSWORD: holydramon_test_password
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -pholy_test_password"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pholydramon_test_password"
           --health-interval=5s
           --health-timeout=3s
           --health-retries=30
@@ -47,10 +47,10 @@ jobs:
           --health-timeout=3s
           --health-retries=20
     env:
-      HOLY_MYSQL_DSN: holy:holy_test_password@tcp(127.0.0.1:3306)/holy_test?parseTime=true
-      HOLY_REQUIRE_MYSQL: '1'
-      HOLY_REDIS_ADDR: 127.0.0.1:6379
-      HOLY_REQUIRE_REDIS: '1'
+      HOLYDRAMON_MYSQL_DSN: holydramon:holydramon_test_password@tcp(127.0.0.1:3306)/holydramon_test?parseTime=true
+      HOLYDRAMON_REQUIRE_MYSQL: '1'
+      HOLYDRAMON_REDIS_ADDR: 127.0.0.1:6379
+      HOLYDRAMON_REQUIRE_REDIS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5

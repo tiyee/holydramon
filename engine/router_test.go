@@ -393,7 +393,7 @@ func newExactRouter() *exactRouter { return &exactRouter{routes: make(map[string
 func (r *exactRouter) Insert(method, path string, route *Route) {
 	key := method + " " + path
 	if _, ok := r.routes[key]; ok {
-		panic("holy: duplicate route " + key)
+		panic("holydramon: duplicate route " + key)
 	}
 	r.routes[key] = route
 }

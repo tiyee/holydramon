@@ -65,7 +65,7 @@ func WithSimpleRouter() IEnginOpt {
 func (e *Engine) setRouter(router IRouter) {
 	e.checkMutable()
 	if router == nil {
-		panic("holy: nil router")
+		panic("holydramon: nil router")
 	}
 	e.router = router
 }
@@ -93,7 +93,7 @@ func (e *Engine) Prepare() {
 
 func (e *Engine) checkMutable() {
 	if e.frozen {
-		panic("holy: configuration is frozen at startup")
+		panic("holydramon: configuration is frozen at startup")
 	}
 }
 
@@ -107,7 +107,7 @@ func (e *Engine) allocateContext() *Context { return &Context{index: -1} }
 // ServeHTTP 处理请求。调用前须完成 Prepare。
 func (e *Engine) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if !e.ready {
-		panic("holy: call Prepare before ServeHTTP")
+		panic("holydramon: call Prepare before ServeHTTP")
 	}
 	c := e.pool.Get().(*Context)
 	if e.MaxBodyBytes > 0 && r.Body != nil && r.Body != http.NoBody {
@@ -206,7 +206,7 @@ func (e *Engine) hasRoute(method, path string, params *Params) bool {
 func validateHandlers(handlers []HandlerFunc) {
 	for _, fn := range handlers {
 		if fn == nil {
-			panic("holy: nil handler")
+			panic("holydramon: nil handler")
 		}
 	}
 }
@@ -214,11 +214,11 @@ func validateHandlers(handlers []HandlerFunc) {
 func (e *Engine) setRoute(group *RouterGroup, method, path string, handlers ...HandlerFunc) {
 	e.checkMutable()
 	if !validMethod(method) {
-		panic("holy: invalid HTTP method " + method)
+		panic("holydramon: invalid HTTP method " + method)
 	}
 	validatePath(path)
 	if len(handlers) == 0 {
-		panic("holy: route requires at least one handler")
+		panic("holydramon: route requires at least one handler")
 	}
 	validateHandlers(handlers)
 	route := &Route{Method: method, Path: path, group: group, HandlerFuncs: group.withGuards(handlers)}

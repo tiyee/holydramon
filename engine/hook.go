@@ -89,10 +89,10 @@ func (e *Engine) Use(pos HookPos, matcher IMatcher, fn HandlerFunc) {
 func (e *Engine) addHook(group *RouterGroup, pos HookPos, matcher IMatcher, fn HandlerFunc) {
 	e.checkMutable()
 	if pos != PosAhead && pos != PosBehind {
-		panic("holy: invalid hook position")
+		panic("holydramon: invalid hook position")
 	}
 	if matcher == nil {
-		panic("holy: nil matcher")
+		panic("holydramon: nil matcher")
 	}
 	validateHandlers([]HandlerFunc{fn})
 	e.hooks = append(e.hooks, Hook{

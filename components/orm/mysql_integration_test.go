@@ -26,12 +26,12 @@ func (*mysqlIntegrationModel) Pk() string          { return "id" }
 // The DSN is read from the environment and is never logged.
 func mysqlIntegrationSetup(t *testing.T) (context.Context, *sql.DB, *ORM[*mysqlIntegrationModel]) {
 	t.Helper()
-	dsn := os.Getenv("HOLY_MYSQL_DSN")
+	dsn := os.Getenv("HOLYDRAMON_MYSQL_DSN")
 	if dsn == "" {
-		if os.Getenv("HOLY_REQUIRE_MYSQL") == "1" {
-			t.Fatal("HOLY_MYSQL_DSN is required for this test run")
+		if os.Getenv("HOLYDRAMON_REQUIRE_MYSQL") == "1" {
+			t.Fatal("HOLYDRAMON_MYSQL_DSN is required for this test run")
 		}
-		t.Skip("HOLY_MYSQL_DSN is not configured")
+		t.Skip("HOLYDRAMON_MYSQL_DSN is not configured")
 	}
 	db, err := sql.Open("mysql", dsn)
 	if err != nil {

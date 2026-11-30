@@ -2770,7 +2770,7 @@ func (m panicMapStringer) String() string { panic(map[string]any(m)) }
 
 func TestCyclicLogFields(t *testing.T) {
 	// 栈溢出会终止整个 Go 进程。隔离每种编码器，让回归能快速报告失败。
-	const childFormat = "HOLY_LOG_CYCLE_TEST_FORMAT"
+	const childFormat = "HOLYDRAMON_LOG_CYCLE_TEST_FORMAT"
 	format := os.Getenv(childFormat)
 	if format == "" {
 		for _, mode := range []string{"json", "console"} {

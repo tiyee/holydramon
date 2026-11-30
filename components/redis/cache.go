@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/redis/go-redis/v9"
-	"github.com/tiyee/holy/components/cache"
+	"github.com/tiyee/holydramon/components/cache"
 )
 
 var ErrNoClient = errors.New("redis: client is not configured")

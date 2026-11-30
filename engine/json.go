@@ -38,7 +38,7 @@ func DefaultJSONBinder(reader io.Reader, destination any, strict bool) error {
 		if err != nil {
 			return err
 		}
-		return errors.New("holy: request body must contain one JSON value")
+		return errors.New("holydramon: request body must contain one JSON value")
 	}
 	return nil
 }

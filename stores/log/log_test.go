@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/tiyee/holy/components/log"
-	logstore "github.com/tiyee/holy/stores/log"
+	"github.com/tiyee/holydramon/components/log"
+	logstore "github.com/tiyee/holydramon/stores/log"
 )
 
 func TestOpenReturnsConfiguredLogger(t *testing.T) {

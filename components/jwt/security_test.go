@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tiyee/holy/components/crypto/hmac"
+	"github.com/tiyee/holydramon/components/crypto/hmac"
 )
 
 func TestEmptySecretRejected(t *testing.T) {

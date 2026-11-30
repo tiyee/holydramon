@@ -1,8 +1,8 @@
-# holy
+# holydramon
 
-holy 是一个基于 `net/http` 的轻量 Go Web 框架，提供参数路由、路由分组、守卫和 JSON 请求处理。HTTP 引擎只依赖标准库。应用可以按需使用日志组件、单表 ORM、MySQL 连接池、Redis 缓存和 JWT。
+holydramon 是一个基于 `net/http` 的轻量 Go Web 框架，提供参数路由、路由分组、守卫和 JSON 请求处理。HTTP 引擎只依赖标准库。应用可以按需使用日志组件、单表 ORM、MySQL 连接池、Redis 缓存和 JWT。
 
-模块路径为 `github.com/tiyee/holy`，最低要求 Go 1.26.0。
+模块路径为 `github.com/tiyee/holydramon`，最低要求 Go 1.26.0。
 
 ## 运行示例服务
 
@@ -26,14 +26,14 @@ curl -sS -X POST http://localhost:3003/api/v1/users/42 \
 # {"name":"alice"}
 ```
 
-用户接口的 POST 请求成功时返回 201，JSON 无效时返回 400，请求体超限时返回 413。使用 `HOLY_ADDR=:8080 go run ./cmd` 可以更换监听地址。按 Ctrl+C 后，服务最多等待 10 秒让在途请求结束。[示例入口](cmd/main.go) · [路由注册](router/routes.go) · [用户处理器](handles/user.go)
+用户接口的 POST 请求成功时返回 201，JSON 无效时返回 400，请求体超限时返回 413。使用 `HOLYDRAMON_ADDR=:8080 go run ./cmd` 可以更换监听地址。按 Ctrl+C 后，服务最多等待 10 秒让在途请求结束。[示例入口](cmd/main.go) · [路由注册](router/routes.go) · [用户处理器](handles/user.go)
 
 ## 在自己的项目中使用
 
 在应用的 Go 模块中安装 HTTP 引擎。
 
 ```sh
-go get github.com/tiyee/holy/engine
+go get github.com/tiyee/holydramon/engine
 ```
 
 将以下代码保存为 `main.go`，运行 `go run .`。访问 `http://localhost:8080/api/users/42` 会得到 `{"id":"42"}`。
@@ -45,7 +45,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/tiyee/holy/engine"
+	"github.com/tiyee/holydramon/engine"
 )
 
 func main() {
@@ -117,7 +117,7 @@ func main() {
 
 ## 日志
 
-导入 `github.com/tiyee/holy/components/log`，用 `log.New` 创建 Logger，由应用持有并决定共享范围。停止所有日志写入后，调用 `logger.Close()` 冲刷异步队列并关闭该实例的资源。示例服务用 `stores/log.Open` 创建实例，通过应用守卫记录请求日志。[示例入口](cmd/main.go) · [日志配置](components/log/README.md#配置说明config)
+导入 `github.com/tiyee/holydramon/components/log`，用 `log.New` 创建 Logger，由应用持有并决定共享范围。停止所有日志写入后，调用 `logger.Close()` 冲刷异步队列并关闭该实例的资源。示例服务用 `stores/log.Open` 创建实例，通过应用守卫记录请求日志。[示例入口](cmd/main.go) · [日志配置](components/log/README.md#配置说明config)
 
 ```go
 logger, err := log.New(log.Config{Format: "console", Level: "info"})
@@ -131,7 +131,7 @@ sugar.Infow("request completed", "status", 200)
 
 ## MySQL 与 ORM
 
-导入 `github.com/tiyee/holy/stores/mysql`，在应用启动时调用 `readDB, writeDB, err := mysql.Open(ctx, readDSN, writeDSN)` 打开并验证连接池。成功后调用 `orm.RegisterDB(readDB, writeDB)` 一次性注册读写池，并检查返回的错误。读 DSN 留空或与写 DSN 相同时，两个返回值指向同一个池。服务退出时，先等待在途请求结束，再关闭 `writeDB`；若 `readDB != writeDB`，也关闭 `readDB`。
+导入 `github.com/tiyee/holydramon/stores/mysql`，在应用启动时调用 `readDB, writeDB, err := mysql.Open(ctx, readDSN, writeDSN)` 打开并验证连接池。成功后调用 `orm.RegisterDB(readDB, writeDB)` 一次性注册读写池，并检查返回的错误。读 DSN 留空或与写 DSN 相同时，两个返回值指向同一个池。服务退出时，先等待在途请求结束，再关闭 `writeDB`；若 `readDB != writeDB`，也关闭 `readDB`。
 
 每个池默认最多打开 20 个连接，最多保留 20 个空闲连接，连接最长存活 20 秒。要调整其中一项，可从 `mysql.DefaultPoolConfig()` 取得配置，修改后传给 `mysql.OpenWithConfig`。[连接池配置](stores/mysql/mysql.go)
 
@@ -161,7 +161,7 @@ func findUser(ctx context.Context, id int64) (*User, error) {
 
 ## Redis 与缓存
 
-将 `github.com/tiyee/holy/stores/redis` 导入为 `redisstore`，将 `github.com/tiyee/holy/components/redis` 导入为 `rediscache`。应用调用 `redisstore.Open(ctx, opts)` 创建并验证客户端，`opts` 的类型为 `*redis.Options`（来自 `github.com/redis/go-redis/v9`）。将客户端传给 `rediscache.NewCache(client)` 创建缓存适配器，应用退出时调用 `client.Close()`。[客户端管理](stores/redis/) · [缓存适配器](components/redis/)
+将 `github.com/tiyee/holydramon/stores/redis` 导入为 `redisstore`，将 `github.com/tiyee/holydramon/components/redis` 导入为 `rediscache`。应用调用 `redisstore.Open(ctx, opts)` 创建并验证客户端，`opts` 的类型为 `*redis.Options`（来自 `github.com/redis/go-redis/v9`）。将客户端传给 `rediscache.NewCache(client)` 创建缓存适配器，应用退出时调用 `client.Close()`。[客户端管理](stores/redis/) · [缓存适配器](components/redis/)
 
 使用包级默认客户端时，在启动阶段调用 `redisstore.InitRedisContext(ctx, opts)`，成功后将 `redisstore.DefaultClient()` 返回的客户端传给 `rediscache.NewCache`。初始化进行时再次调用返回 `redisstore.ErrInitializing`。连接验证失败可以重试，首次成功后重复初始化返回 `redisstore.ErrAlreadyInitialized`。启动和关闭顺序见 [连接生命周期](#连接生命周期)。
 
@@ -203,21 +203,21 @@ go test ./components/orm -run '^$' -bench . -benchmem
 
 ### 集成测试
 
-本地按连接配置启用集成测试。请使用专用测试服务。ORM 测试会创建、写入和删除 InnoDB 表，Redis 测试会写入并清理以 `holy:test:` 开头的键。CI 使用 MySQL 8.4 和 Redis 7.4。
+本地按连接配置启用集成测试。请使用专用测试服务。ORM 测试会创建、写入和删除 InnoDB 表，Redis 测试会写入并清理以 `holydramon:test:` 开头的键。CI 使用 MySQL 8.4 和 Redis 7.4。
 
 | 环境变量 | 用途 |
 | --- | --- |
-| `HOLY_MYSQL_DSN` | 专用 MySQL 测试库的 DSN，格式如 `user:password@tcp(127.0.0.1:3306)/holy_test?parseTime=true`。未设置时跳过 MySQL 测试 |
-| `HOLY_REDIS_ADDR` | 专用 Redis 测试地址，例如 `127.0.0.1:6379`。测试使用无密码连接，未设置地址时跳过 |
-| `HOLY_REQUIRE_MYSQL`、`HOLY_REQUIRE_REDIS` | 设为 `1` 时，缺少相应连接配置会使测试失败 |
+| `HOLYDRAMON_MYSQL_DSN` | 专用 MySQL 测试库的 DSN，格式如 `user:password@tcp(127.0.0.1:3306)/holydramon_test?parseTime=true`。未设置时跳过 MySQL 测试 |
+| `HOLYDRAMON_REDIS_ADDR` | 专用 Redis 测试地址，例如 `127.0.0.1:6379`。测试使用无密码连接，未设置地址时跳过 |
+| `HOLYDRAMON_REQUIRE_MYSQL`、`HOLYDRAMON_REQUIRE_REDIS` | 设为 `1` 时，缺少相应连接配置会使测试失败 |
 
 导出 DSN 和 Redis 地址后，用以下命令执行集成测试。
 
 ```sh
-HOLY_REQUIRE_MYSQL=1 HOLY_REQUIRE_REDIS=1 \
+HOLYDRAMON_REQUIRE_MYSQL=1 HOLYDRAMON_REQUIRE_REDIS=1 \
   go test -race -count=1 -v ./stores/mysql ./stores/redis ./components/orm ./components/redis -run Integration
 ```
 
 ## 许可证
 
-holy 使用 [MIT 许可证](LICENSE)。组件许可见 [zlog 许可证](components/log/LICENSE.md) 和 [holydramon 许可证](licenses/holydramon-LICENSE)。
+holydramon 使用 [MIT 许可证](LICENSE)。组件许可见 [zlog 许可证](components/log/LICENSE.md) 和 [holydramon 许可证](licenses/holydramon-LICENSE)。

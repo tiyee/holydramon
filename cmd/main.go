@@ -9,11 +9,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/tiyee/holy/components/log"
-	"github.com/tiyee/holy/engine"
-	"github.com/tiyee/holy/hooks"
-	"github.com/tiyee/holy/router"
-	logstore "github.com/tiyee/holy/stores/log"
+	"github.com/tiyee/holydramon/components/log"
+	"github.com/tiyee/holydramon/engine"
+	"github.com/tiyee/holydramon/hooks"
+	"github.com/tiyee/holydramon/router"
+	logstore "github.com/tiyee/holydramon/stores/log"
 )
 
 func main() {
@@ -33,7 +33,7 @@ func run() (result error) {
 	defer stop()
 	e := engine.New(func(e *engine.Engine) {
 		e.HandleMethodNotAllowed = true
-		if addr := os.Getenv("HOLY_ADDR"); addr != "" {
+		if addr := os.Getenv("HOLYDRAMON_ADDR"); addr != "" {
 			e.SetAddr(addr)
 		}
 	})

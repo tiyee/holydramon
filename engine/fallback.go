@@ -19,7 +19,7 @@ type Fallbacks struct {
 func (f *Fallbacks) AddFallback(resolvers ...FallbackFunc) {
 	for _, resolve := range resolvers {
 		if resolve == nil {
-			panic("holy: nil fallback resolver")
+			panic("holydramon: nil fallback resolver")
 		}
 	}
 	f.resolvers = append(f.resolvers, resolvers...)

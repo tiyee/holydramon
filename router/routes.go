@@ -1,8 +1,8 @@
 package router
 
 import (
-	"github.com/tiyee/holy/engine"
-	"github.com/tiyee/holy/handles"
+	"github.com/tiyee/holydramon/engine"
+	"github.com/tiyee/holydramon/handles"
 )
 
 func LoadRouter(r *engine.Engine) {
