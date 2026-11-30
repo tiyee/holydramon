@@ -1,20 +1,29 @@
 package aes_cbc
 
-import "github.com/tiyee/holydramon/components/crypto"
+import "sync/atomic"
 
-const _iv = "abc"
-const _key = "def"
+var cryptor atomic.Pointer[AesCbc]
 
-var iv = _iv
-var key = _key
-var cryptor crypto.ICrypto
+// Configure 校验成功后原子替换默认实例；失败不改变当前配置。
+func Configure(key []byte) error {
+	c, err := NewWithKey(key)
+	if err != nil {
+		return err
+	}
+	cryptor.Store(c)
+	return nil
+}
 
-func Reset(newKey, newIv string) {
-	cryptor = NewAesCbc(newKey, newIv)
+// Reset 兼容旧调用方式；iv 已由随机 nonce 替代。
+func Reset(key, iv string) error { return Configure([]byte(key)) }
+
+// New 返回默认实例的快照；未初始化时加解密返回 ErrNotInitialized。
+func New() *AesCbc {
+	if c := cryptor.Load(); c != nil {
+		return c
+	}
+	return &AesCbc{err: ErrNotInitialized}
 }
-func Decrypt(cipherText []byte) ([]byte, error) {
-	return cryptor.Decrypt(cipherText)
-}
-func Encrypt(textBytes []byte) ([]byte, error) {
-	return cryptor.Encrypt(textBytes)
-}
+
+func Decrypt(data []byte) ([]byte, error) { return New().Decrypt(data) }
+func Encrypt(data []byte) ([]byte, error) { return New().Encrypt(data) }

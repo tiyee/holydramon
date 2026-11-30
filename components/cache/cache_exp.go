@@ -7,11 +7,14 @@ type ICacheE interface {
 	SetE(key string, value []byte, exp time.Duration) error
 }
 
-var _cacheE ICacheE
-
-func InitCacheE(c ICacheE) {
-	_cacheE = c
-}
 func SetE(key string, value []byte, exp time.Duration) error {
-	return _cacheE.SetE(key, value, exp)
+	c, err := current()
+	if err != nil {
+		return err
+	}
+	extended, ok := c.(ICacheE)
+	if !ok {
+		return ErrUnsupported
+	}
+	return extended.SetE(key, value, exp)
 }

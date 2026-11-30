@@ -1,17 +1,27 @@
 package handles
 
-import "github.com/tiyee/holydramon/engine"
+import (
+	"errors"
+	"github.com/tiyee/holy/engine"
+	"net/http"
+)
 
-type User struct {
-}
+// User 演示按方法注册 REST 处理器。
+type User struct{}
 
-// just check if it implements interface
-var _ engine.IHttpGET = User{}
-var _ engine.IHttpPOST = User{}
-
-func (u User) GET(c *engine.Context) {
-	c.String(200, "get")
-}
-func (u User) POST(c *engine.Context) {
-	c.String(200, "get")
+func (User) GET(c *engine.Context) { c.JSON(200, map[string]string{"id": c.Param("id")}) }
+func (User) POST(c *engine.Context) {
+	var input struct {
+		Name string `json:"name"`
+	}
+	if err := c.BindJSON(&input); err != nil {
+		var tooLarge *http.MaxBytesError
+		if errors.As(err, &tooLarge) {
+			c.Error("request body too large", http.StatusRequestEntityTooLarge)
+		} else {
+			c.Error("invalid JSON", http.StatusBadRequest)
+		}
+		return
+	}
+	c.JSON(201, input)
 }

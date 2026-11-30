@@ -17,6 +17,7 @@ type IMatcher interface {
 }
 type HookOpts func(m IMatcher)
 type Hook struct {
+	group       *RouterGroup
 	matcher     IMatcher
 	Pos         HookPos
 	HandlerFunc HandlerFunc
@@ -82,7 +83,20 @@ func (p *Pre) Match(method, path string) bool {
 }
 
 func (e *Engine) Use(pos HookPos, matcher IMatcher, fn HandlerFunc) {
+	e.addHook(nil, pos, matcher, fn)
+}
+
+func (e *Engine) addHook(group *RouterGroup, pos HookPos, matcher IMatcher, fn HandlerFunc) {
+	e.checkMutable()
+	if pos != PosAhead && pos != PosBehind {
+		panic("holy: invalid hook position")
+	}
+	if matcher == nil {
+		panic("holy: nil matcher")
+	}
+	validateHandlers([]HandlerFunc{fn})
 	e.hooks = append(e.hooks, Hook{
+		group:       group,
 		matcher:     matcher,
 		Pos:         pos,
 		HandlerFunc: fn,
